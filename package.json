@@ -20,7 +20,7 @@
 	"dependencies": {
 		"aos": "2.3.4",
 		"daisyui": "5.5.19",
-		"next": "16.2.6",
+		"next": "16.5.3",
 		"react": "19.2.6",
 		"react-dom": "19.2.6",
 		"zustand": "5.0.13"
@@ -35,7 +35,7 @@
 		"autoprefixer": "10.5.0",
 		"husky": "9.1.7",
 		"lint-staged": "17.0.5",
-		"postcss": "8.5.14",
+		"postcss": "8.5.23",
 		"tailwindcss": "4.3.0",
 		"typescript": "6.0.3"
 	}
