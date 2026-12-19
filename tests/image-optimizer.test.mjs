@@ -1,4 +1,5 @@
-// Checks on the production server that the image optimizer stays closed.
+// Checks on the production server: the image optimizer stays closed and the
+// security headers are sent.
 // Needs a build first:  bun run build && node --test tests/image-optimizer.test.mjs
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
@@ -65,3 +66,23 @@ test('the image optimizer endpoint is closed', { skip }, async () => {
 	const response = await fetch(`${origin}/_next/image?url=%2Fandroid-chrome-192x192.png&w=64&q=75`)
 	assert.equal(response.status, 404)
 })
+
+// A page, a file of public/, a build asset and a missing page: the headers are on all of them.
+const paths = ['/', '/how-to-use', '/site.webmanifest', '/_next/static/missing.js', '/missing-page']
+
+for (const path of paths) {
+	test(`the security headers are sent on ${path}`, { skip }, async () => {
+		const { headers } = await fetch(`${origin}${path}`)
+		assert.equal(headers.get('x-powered-by'), null)
+		assert.equal(headers.get('strict-transport-security'), 'max-age=31536000')
+		assert.equal(headers.get('x-content-type-options'), 'nosniff')
+		assert.equal(headers.get('x-frame-options'), 'DENY')
+		assert.equal(headers.get('referrer-policy'), 'strict-origin-when-cross-origin')
+		assert.match(headers.get('permissions-policy') ?? '', /camera=\(\)/)
+		const csp = headers.get('content-security-policy') ?? ''
+		assert.match(csp, /default-src 'self'/)
+		assert.match(csp, /frame-ancestors 'none'/)
+		// 'unsafe-eval' and websockets are only for "next dev".
+		assert.doesNotMatch(csp, /unsafe-eval|ws:/)
+	})
+}
