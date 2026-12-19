@@ -5,25 +5,54 @@
 	"internalChecksFilter": "strict",
 	"osvVulnerabilityAlerts": true,
 	"vulnerabilityAlerts": {
+		"description": "A fix for a known vulnerability does not wait the 3 days: its PR opens at once, labelled. The rules below still decide whether it merges itself.",
+		"enabled": true,
+		"labels": ["security"],
+		"minimumReleaseAge": null
+	},
+	"lockFileMaintenance": {
+		"description": "Weekly refresh of bun.lock, merged on its own once the CI is green.",
 		"enabled": true,
 		"minimumReleaseAge": null,
-		"automerge": false
+		"automerge": true,
+		"automergeType": "pr",
+		"automergeStrategy": "squash"
 	},
 	"packageRules": [
 		{
+			"description": "Minor and patch updates of a package in version 1.0 or more merge themselves, once the release is at least 3 days old and the CI is green.",
 			"matchUpdateTypes": ["minor", "patch"],
-			"matchCurrentVersion": "!/^0/",
+			"matchCurrentVersion": "!/^v?0\\./",
 			"automerge": true,
 			"automergeType": "pr",
 			"automergeStrategy": "squash"
 		},
 		{
+			"description": "0.x package: only a patch merges itself. A 0.x minor can break, it waits for a human.",
+			"matchUpdateTypes": ["patch"],
+			"matchCurrentVersion": "/^v?0\\./",
+			"automerge": true,
+			"automergeType": "pr",
+			"automergeStrategy": "squash"
+		},
+		{
+			"description": "A major version is never merged without a human: the PR stays open so the CI says whether it breaks.",
 			"matchUpdateTypes": ["major"],
+			"automerge": false,
+			"addLabels": ["major"]
+		},
+		{
+			"description": "Replacing a package by another one is never merged without a human.",
+			"matchUpdateTypes": ["replacement"],
 			"automerge": false
 		},
 		{
-			"matchManagers": ["github-actions"],
-			"automerge": false
+			"description": "The CI copies production, where Node comes from RAILPACK_NODE_VERSION in Coolify, not from this repository.",
+			"matchDepNames": ["node"],
+			"matchUpdateTypes": ["major"],
+			"prBodyNotes": [
+				"Production (Railpack on Coolify) takes its Node version from `RAILPACK_NODE_VERSION`, not from this repository. A green CI here says nothing about production: merge only together with the same change in Coolify."
+			]
 		}
 	]
 }
