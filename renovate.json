@@ -48,11 +48,11 @@
 			"automerge": false
 		},
 		{
-			"description": "The CI copies production, where Node comes from RAILPACK_NODE_VERSION in Coolify, not from this repository.",
+			"description": "Production (Railpack on Coolify) and the CI both take Node from .node-version. A major Node update changes production too.",
 			"matchDepNames": ["node"],
 			"matchUpdateTypes": ["major"],
 			"prBodyNotes": [
-				"Production (Railpack on Coolify) takes its Node version from `RAILPACK_NODE_VERSION`, not from this repository. A green CI here says nothing about production: merge only together with the same change in Coolify."
+				"Production (Railpack on Coolify) takes its Node version from `.node-version`, like the CI, unless `RAILPACK_PACKAGES` is set in Coolify (it wins over the file): check that it is not before merging."
 			]
 		}
 	]
