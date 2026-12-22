@@ -2,6 +2,7 @@
 	"name": "courses-group-generator",
 	"version": "1.0.0",
 	"private": true,
+	"packageManager": "bun@1.4.5",
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build",
@@ -9,6 +10,7 @@
 		"lint": "biome check .",
 		"typecheck": "tsc --noEmit",
 		"test": "node --test tests/*.test.mjs",
+		"test:e2e": "playwright test",
 		"format": "biome format --write .",
 		"precommit": "lint-staged",
 		"prepare": "husky"
@@ -29,6 +31,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.4.15",
+		"@playwright/test": "1.66.1",
 		"@tailwindcss/postcss": "4.3.0",
 		"@types/aos": "3.0.8",
 		"@types/node": "25.9.0",

@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request replaces its running check. Runs on main always finish.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,6 +31,9 @@ jobs:
           node-version-file: .node-version
       - name: Use Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          # The "packageManager" field, read by Railpack for production too
+          bun-version-file: package.json
       - name: Install dependencies in production
         run: bun install --frozen-lockfile --ignore-scripts
       # Lint before the build: "next build" rewrites next-env.d.ts in a style biome rejects
@@ -40,8 +48,13 @@ jobs:
       # the health route and the server log
       - name: Tests and smoke test on the built app
         run: bun run test
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
+      # In this job on purpose: "build" is the only check required on main, so Renovate cannot
+      # merge an update without it. No trace, screenshot or report is published: the repository
+      # is public and the default list holds first names.
+      - name: Install Chromium
+        run: bunx playwright install --with-deps --only-shell chromium
+      - name: Browser tests on the built app
+        run: bun run test:e2e
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
       - name: Just Build
