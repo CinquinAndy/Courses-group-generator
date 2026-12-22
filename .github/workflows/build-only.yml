@@ -11,10 +11,10 @@ on:
 permissions:
   contents: read
 
-# A new push to a pull request replaces its running check. Runs on main always finish.
+# A new push to a pull request replaces its running check. On main, each run has its own group.
 concurrency:
-  group: build-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: build-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   build:

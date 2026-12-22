@@ -1,17 +1,4 @@
-import { expect, open, test } from './fixtures.mjs'
-
-const students = ['A', 'B', 'C', 'D', 'E', 'F', 'G']
-
-// Replaces the default list like a paste would. Not fill(): when it fails, Playwright prints the
-// start of the field, so real first names, in the public log of the CI.
-async function typeStudents(page) {
-	const list = students.join('\n')
-	const field = page.locator('[data-cy="itemsInput"]')
-	await field.evaluate(element => element.select())
-	await page.keyboard.insertText(list)
-	const typed = await field.evaluate((element, expected) => element.value === expected, list)
-	expect(typed, 'the list of students is replaced').toBe(true)
-}
+import { expect, open, students, test, typeStudents } from './fixtures.mjs'
 
 async function expectGroups(page, sizes) {
 	const groups = page.locator('[data-cy="team"]')
