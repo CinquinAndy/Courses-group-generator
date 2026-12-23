@@ -2,7 +2,7 @@
 	"name": "courses-group-generator",
 	"version": "1.0.0",
 	"private": true,
-	"packageManager": "bun@1.4.5",
+	"packageManager": "bun@1.5.0",
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build",
@@ -30,18 +30,18 @@
 		"zustand": "5.0.13"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.4.15",
+		"@biomejs/biome": "2.6.11",
 		"@playwright/test": "1.66.1",
-		"@tailwindcss/postcss": "4.3.0",
+		"@tailwindcss/postcss": "4.3.5",
 		"@types/aos": "3.0.8",
-		"@types/node": "25.9.13",
+		"@types/node": "26.6.12",
 		"@types/react": "19.2.14",
 		"@types/react-dom": "19.2.3",
-		"autoprefixer": "10.5.0",
+		"autoprefixer": "10.7.1",
 		"husky": "9.1.7",
 		"lint-staged": "17.0.5",
 		"postcss": "8.5.35",
-		"tailwindcss": "4.3.0",
+		"tailwindcss": "4.3.5",
 		"typescript": "7.1.2"
 	}
 }
