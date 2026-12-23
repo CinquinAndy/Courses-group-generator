@@ -2,11 +2,11 @@
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"extends": ["config:recommended"],
 	"forkProcessing": "enabled",
-	"minimumReleaseAge": "3 days",
+	"minimumReleaseAge": "1 day",
 	"internalChecksFilter": "strict",
 	"osvVulnerabilityAlerts": true,
 	"vulnerabilityAlerts": {
-		"description": "A fix for a known vulnerability does not wait the 3 days: its PR opens at once, labelled. The rules below still decide whether it merges itself.",
+		"description": "A fix for a known vulnerability does not wait the 1-day delay: its PR opens at once, labelled. The rules below still decide whether it merges itself.",
 		"enabled": true,
 		"labels": ["security"],
 		"minimumReleaseAge": null
@@ -14,14 +14,15 @@
 	"lockFileMaintenance": {
 		"description": "Weekly refresh of bun.lock, merged on its own once the CI is green.",
 		"enabled": true,
-		"minimumReleaseAge": null,
+		"minimumReleaseAge": "1 day",
+		"minimumReleaseAgeBehaviour": "timestamp-optional",
 		"automerge": true,
 		"automergeType": "pr",
 		"automergeStrategy": "squash"
 	},
 	"packageRules": [
 		{
-			"description": "Minor and patch updates of a package in version 1.0 or more merge themselves, once the release is at least 3 days old and the CI is green.",
+			"description": "Minor and patch updates of a package in version 1.0 or more merge themselves, once the release is at least 1 day old and the CI is green.",
 			"matchUpdateTypes": ["minor", "patch"],
 			"matchCurrentVersion": "!/^v?0\\./",
 			"automerge": true,
