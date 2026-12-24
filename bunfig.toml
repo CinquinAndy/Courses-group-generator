@@ -1,0 +1,18 @@
+[install]
+# Same 1-day delay as Renovate, for every dependency, direct or not (in seconds).
+minimumReleaseAge = 86400
+# Next and the packages released with it are exempt, so that a security fix of Next is not blocked: Bun does not
+# understand `@next/*`, a new @next/swc-* has to be added here. Renovate still makes their ordinary updates wait.
+# Any other security fix younger than that needs its package name added to this list for the time of the update.
+minimumReleaseAgeExcludes = [
+  "next",
+  "@next/env",
+  "@next/swc-darwin-arm64",
+  "@next/swc-darwin-x64",
+  "@next/swc-linux-arm64-gnu",
+  "@next/swc-linux-arm64-musl",
+  "@next/swc-linux-x64-gnu",
+  "@next/swc-linux-x64-musl",
+  "@next/swc-win32-arm64-msvc",
+  "@next/swc-win32-x64-msvc",
+]
